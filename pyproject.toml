@@ -38,10 +38,26 @@ testpaths = ["src/rs_detect_ros/test"]
 name = "cz_conventional_commits"
 tag_format = "v$version"
 update_changelog_on_bump = true
-version_files = ["pyproject.toml:^version\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\""]
 changelog_start_rev = "v0.1.0"
 
 [tool.semantic_release]
-version_source = "tag"
-build_command = "pip -q wheel -w dist ."
+version_source = "file"
+version_file = "pyproject.toml"
+version_pattern = '^version\\s*=\\s*"(?P<version>\\d+\\.\\d+\\.\\d+)"'
 upload_to_pypi = false
+
+[tool.semantic_release.file_patterns]
+"mir_ws/src/rs_detect_ros/package.xml" = """
+<version>(?P<version>[^<]+)</version>
+"""
+"mir_ws/src/rs_detect_ros/setup.py" = """
+version="(?P<version>[^"]+)"
+"""
+"pyproject.toml" = """
+version = "{version}"
+"""
+
+[dependency-groups]
+dev = [
+    "python-semantic-release>=10.4.1",
+]
