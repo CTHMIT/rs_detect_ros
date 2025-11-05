@@ -1,0 +1,29 @@
+/**:
+  ros__parameters:
+
+    width: 640
+    height: 480
+    fps: 60
+
+    target_classes: [0, 1, 4]
+    class_names: ["bottle", "green_can", "red_can"]
+
+    frame_id: "camera_color_optical_frame"
+    model_path: "models/weights/best.pt"
+
+    image_topic: "/camera/color/image_raw"
+
+    publish_annotated: true
+    publish_statistics: true
+
+    confidence_threshold: 0.5
+    iou_threshold: 0.3
+
+    tracker_window_size: 3
+    tracker_hampel_threshold: 3.5
+    tracker_min_cutoff: 3.0
+    tracker_beta: 0.2
+    tracker_max_distance: 40
+    tracker_max_missed_frames: 15
+
+    use_half_precision: true
