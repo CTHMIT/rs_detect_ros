@@ -1,8 +1,8 @@
 
 
-# RealSense YOLOv8 ROS 2 Detection Workspace
+# RealSense YOLO ROS 2 Detection Workspace
 
-This is a ROS 2 workspace containing the `rs_detect_ros` package, designed for real-time object detection using an Intel RealSense camera and a YOLOv8 model. It incorporates a Multi-Object Tracker for temporal filtering and smoothing of detections.
+This is a ROS 2 workspace containing the `rs_detect_ros` package, designed for real-time object detection using an Intel RealSense camera and a YOLO model. It incorporates a Multi-Object Tracker for temporal filtering and smoothing of detections.
 
 ## Project Structure
 

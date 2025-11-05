@@ -5,9 +5,7 @@ import cv2
 import numpy as np
 import pytest
 import rclpy
-from rclpy.node import Node
 from sensor_msgs.msg import Image
-from vision_msgs.msg import Detection2DArray
 
 
 @pytest.fixture
