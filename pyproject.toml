@@ -20,6 +20,7 @@ dependencies = [
     "lark>=1.3.1",
     "flake8>=7.3.0",
     "pydocstyle>=6.3.0",
+    "commitizen>=4.9.1",
 ]
 requires-python = "==3.10.*"
 readme = "README.md"
@@ -32,3 +33,15 @@ distribution = false
 [tool.pytest.ini_options]
 pythonpath = ["src/rs_detect_ros", "src"]
 testpaths = ["src/rs_detect_ros/test"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+update_changelog_on_bump = true
+version_files = ["pyproject.toml:^version\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\""]
+changelog_start_rev = "v0.1.0"
+
+[tool.semantic_release]
+version_source = "tag"
+build_command = "pip -q wheel -w dist ."
+upload_to_pypi = false

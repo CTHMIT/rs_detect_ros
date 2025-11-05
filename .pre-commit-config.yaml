@@ -118,6 +118,12 @@ repos:
       - id: python-use-type-annotations
         name: Check type annotations
 
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.9.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
   # ===== YAML linting =====
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.37.1
