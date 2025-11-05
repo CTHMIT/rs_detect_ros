@@ -1,41 +1,26 @@
-#!/usr/bin/env python3
-"""Integration tests for complete system."""
+from unittest.mock import patch
 
-import time
-from unittest.mock import MagicMock, patch
-
-import numpy as np
 import pytest
-import rclpy
-
-
-@pytest.fixture
-def mock_environment():
-    """Mock both camera and YOLO."""
-    with patch("pyrealsense2.pipeline"), patch("pyrealsense2.config"), patch("ultralytics.YOLO"):
-        yield
 
 
 class TestSystemIntegration:
     """Test complete detection pipeline."""
 
-    def test_camera_to_detector_pipeline(self, mock_environment):
+    def test_camera_to_detector_pipeline(self, rclpy_context):
         """Test data flows from camera to detector."""
-        rclpy.init()
+        with patch("pyrealsense2.pipeline"), patch("ultralytics.YOLO"):
 
-        from rs_detect_ros.detector_node import YOLODetectionNode
-        from rs_detect_ros.rs_color_pub import RSColorPublisher
+            from rs_detect_ros.nodes.detector_node import YOLODetectionNode
+            from rs_detect_ros.nodes.rs_color_pub import RSColorPublisher
 
-        camera_node = RSColorPublisher()
-        detector_node = YOLODetectionNode()
+            camera_node = RSColorPublisher()
+            detector_node = YOLODetectionNode()
 
-        # Verify both nodes running
-        assert camera_node.get_name() == "rs_color_publisher"
-        assert detector_node.get_name() == "yolo_detection_node"
+            assert camera_node.get_name() == "rs_color_publisher"
+            assert detector_node.get_name() == "yolo_detection_node"
 
-        camera_node.destroy_node()
-        detector_node.destroy_node()
-        rclpy.shutdown()
+            camera_node.destroy_node()
+            detector_node.destroy_node()
 
 
 if __name__ == "__main__":

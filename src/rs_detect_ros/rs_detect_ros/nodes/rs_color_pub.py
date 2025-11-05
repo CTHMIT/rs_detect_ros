@@ -54,6 +54,7 @@ class RSColorPublisher(Node):
 
         self.pipe = None
         self.running = False
+        self.pipeline_started = False
 
         if not self.setup_camera():
             raise RuntimeError("Failed to initialize camera")
@@ -71,6 +72,7 @@ class RSColorPublisher(Node):
             cfg.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, self.fps)
 
             self.pipe.start(cfg)
+            self.pipeline_started = True
 
             # Warm up
             for _ in range(5):
@@ -114,6 +116,7 @@ class RSColorPublisher(Node):
                 self.pipe.stop()
             except:
                 pass
+        self.pipeline_started = False
         super().destroy_node()
 
 

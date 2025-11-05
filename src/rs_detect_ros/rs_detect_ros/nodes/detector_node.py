@@ -36,6 +36,8 @@ class YOLODetectionNode(Node):
                 ("confidence_threshold", 0.5),
                 ("iou_threshold", 0.3),
                 ("fps", 30),
+                ("width", 640),
+                ("height", 480),
                 ("tracker_window_size", 9),
                 ("tracker_hampel_threshold", 3.5),
                 ("tracker_max_distance", 40),
@@ -56,6 +58,8 @@ class YOLODetectionNode(Node):
         self.confidence_threshold = self.get_parameter("confidence_threshold").value
         self.iou_threshold = self.get_parameter("iou_threshold").value
         self.fps = self.get_parameter("fps").value
+        self.width = int(self.get_parameter("width").value)
+        self.height = int(self.get_parameter("height").value)
         self.publish_annotated = self.get_parameter("publish_annotated").value
         self.publish_statistics = self.get_parameter("publish_statistics").value
         self.image_topic = self.get_parameter("image_topic").value
@@ -163,6 +167,13 @@ class YOLODetectionNode(Node):
         except Exception as e:
             LOGGER.warning(f"Failed to convert image: {e}", throttle_duration_sec=5.0)
             return
+
+        try:
+            h, w = cv_image.shape[:2]
+            self.height, self.width = int(h), int(w)
+        except Exception as e:
+            LOGGER.warning(f"Can not get the image size: {h}x{w}")
+            pass
 
         # Validate image
         if cv_image is None or cv_image.size == 0:
